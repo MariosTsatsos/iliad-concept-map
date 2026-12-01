@@ -23,7 +23,7 @@ links:
     by: claude
 ---
 ## In one sentence
-Test an AI system in a model of the world before deploying it. An agent sees the world only through its actions and observations, so a sandbox that reproduces that interface closely enough cannot be told apart from the real thing by the agent.
+Test an AI (artificial intelligence) system in a model of the world before deploying it. An agent sees the world only through its actions and observations, so a sandbox that reproduces that interface closely enough cannot be told apart from the real thing by the agent.
 
 ## Twist
 How good must the model be, and can it be built efficiently? Rosas, Boyd and Baltieri (AI in a vat, 2025) study the limits.

@@ -7,7 +7,7 @@ links: []
 ---
 
 ## In one sentence
-Harm that comes from a person using an AI system for a harmful purpose, as distinct from the system pursuing a wrong goal on its own.
+Harm that comes from a person using an AI (artificial intelligence) system for a harmful purpose, as distinct from the system pursuing a wrong goal on its own.
 
 ## Twist
 

@@ -20,7 +20,7 @@ links:
 The full posterior is too hard to sample and is not about the checkpoint we care about, so it is localised: add a penalty (γ/2)‖w − w*‖² that keeps the samples near the trained weights w*. In the Bayesian influence function γ plays the role that the damping λ plays in the classical one.
 
 ## Twist
-The answer depends on the knobs: γ, the SGLD step size, the chain length and the number of chains (Day 17 slides).
+The answer depends on the knobs: γ, the SGLD (stochastic gradient Langevin dynamics) step size, the chain length and the number of chains (Day 17 slides).
 
 ## Why it matters for safety
 

@@ -22,7 +22,7 @@ links:
     by: claude
 ---
 ## In one sentence
-Practice trains with SGD or Adam, not Bayes' rule, yet the two behave alike: both prefer simpler solutions, and both concentrate on low-loss weights. In Bayesian learning the preference is a theorem (the λ log n term of the free energy); in SGD it is observed. SGD with a constant step and noisy gradients behaves like a sampler of a tempered posterior.
+Practice trains with SGD (stochastic gradient descent) or Adam, not Bayes' rule, yet the two behave alike: both prefer simpler solutions, and both concentrate on low-loss weights. In Bayesian learning the preference is a theorem (the λ log n term of the free energy); in SGD it is observed. SGD with a constant step and noisy gradients behaves like a sampler of a tempered posterior.
 
 ## Twist
 The two notions of simple seem to coincide: λ measured around SGD solutions predicts properties of SGD-trained models.

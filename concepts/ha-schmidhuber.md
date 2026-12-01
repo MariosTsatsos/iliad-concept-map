@@ -12,7 +12,7 @@ links:
     by: claude
 ---
 ## In one sentence
-An agent in three parts: V, a variational autoencoder that compresses each frame to a code z; M, a recurrent network that predicts the next z from z, its memory h and the action; and C, a small controller acting on (z, h), trained by an evolutionary method (CMA-ES). The controller can be trained inside M's predictions, in its dream.
+An agent in three parts: V, a variational autoencoder that compresses each frame to a code z; M, a recurrent network that predicts the next z from z, its memory h and the action; and C, a small controller acting on (z, h), trained by an evolutionary method, CMA-ES (covariance matrix adaptation evolution strategy). The controller can be trained inside M's predictions, in its dream.
 
 ## Twist
 V is trained to reconstruct frames and then frozen, so nothing makes its code keep what matters for the future.

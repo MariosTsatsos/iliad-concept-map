@@ -168,6 +168,8 @@ aside.panel {
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .plotbtn { margin: 10px 0 2px; }
+.abbr { font-size: 13px; color: var(--muted); }
+.abbr b { color: var(--ink); font-weight: 600; }
 .plotbtn .btn { white-space: normal; text-align: left; }
 .badge.project { background: transparent; border: 1px solid var(--muted); color: var(--ink); }
 
@@ -275,18 +277,27 @@ const DATA = /*__DATA__*/null;
     `<b>${S.cards}</b> concepts · <b>${S.links}</b> links (${S.proposed} proposed) · <b>${S.stubs}</b> stubs · ` +
     `<b>${S.isolated.length + S.cut_off_groups.length}</b> islands · <b>${S.cross_cluster}</b> cross-cluster`;
 
+  // Day buttons add up: each one switches its day on or off, so several days can be shown together.
+  // "All days" clears the choice. An empty choice means every day.
   const dayWrap = $("#days");
-  let activeDay = "all";
+  const activeDays = new Set();
+  const syncDayChips = () => [...dayWrap.children].forEach((c) =>
+    c.setAttribute("aria-pressed", String(c.dataset.day === "all" ? activeDays.size === 0 : activeDays.has(c.dataset.day))));
   const mkChip = (val, label) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "chip"; b.textContent = label; b.dataset.day = val;
-    b.setAttribute("aria-pressed", String(val === activeDay));
-    b.addEventListener("click", () => { activeDay = val; [...dayWrap.children].forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.day === val))); applyFilters(); });
+    b.title = val === "all" ? "Show every day" : `Add or remove Day ${val}; several days can be on at once`;
+    b.addEventListener("click", () => {
+      if (val === "all") activeDays.clear(); else if (activeDays.has(val)) activeDays.delete(val); else activeDays.add(val);
+      syncDayChips(); applyFilters();
+    });
     dayWrap.appendChild(b);
   };
   mkChip("all", "All days");
   daysPresent.forEach((d) => mkChip(String(d), `Day ${d}`));
-  const setDay = (val) => { activeDay = String(val); [...dayWrap.children].forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.day === activeDay))); applyFilters(); };
+  syncDayChips();
+  // a link to one day (from a card or the home panel) shows that day alone
+  const setDay = (val) => { activeDays.clear(); if (String(val) !== "all") activeDays.add(String(val)); syncDayChips(); applyFilters(); };
 
   const OR = M.origins || {};
   // Node size follows the number of cards a card is linked to: 18 for none, 33 for one, 63 for nine.
@@ -467,7 +478,7 @@ const DATA = /*__DATA__*/null;
     cy.batch(() => {
       const keyOnly = $("#keyonly").checked;
       cy.nodes().forEach((n) => n.toggleClass("hidden",
-        (activeDay !== "all" && !n.data("days").includes(Number(activeDay))) ||
+        (activeDays.size > 0 && !n.data("days").some((d) => activeDays.has(String(d)))) ||
         (activeOrigin !== "all" && n.data("origin") !== activeOrigin) ||
         (keyOnly && !isKey(n.data()))));
       const showProj = $("#projects").checked && !keyOnly;
@@ -489,8 +500,8 @@ const DATA = /*__DATA__*/null;
   $("#keyonly").addEventListener("change", applyFilters);
   $("#projects").addEventListener("change", () => { applyFilters(); simStart(); });
   function resetFilters() {
-    activeDay = "all"; activeOrigin = "all"; $("#keyonly").checked = false;
-    [...dayWrap.children].forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.day === "all")));
+    activeDays.clear(); activeOrigin = "all"; $("#keyonly").checked = false;
+    syncDayChips();
     [...originWrap.children].forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.origin === "all")));
     applyFilters();
   }
@@ -701,6 +712,8 @@ const DATA = /*__DATA__*/null;
     }
   });
 
+  // abbreviations the entity uses but does not spell out in its own text (worked out by the build from glossary.yml)
+  const abbrLine = (xs) => (xs && xs.length ? `<h3>Abbreviations</h3><p class="abbr">${xs.map(([a, e]) => `<b>${esc(a)}</b>: ${esc(e)}`).join("; ")}</p>` : "");
   const go = (id) => `<button class="linkbtn" data-go="${esc(id)}">${esc((byId[id] || PROJ[id]).title)}</button>`;
   // ---------- links from the lectures, by day ----------
   const RES = M.resources || {};
@@ -716,7 +729,8 @@ const DATA = /*__DATA__*/null;
       h += xs.length > 8 ? `<details><summary>${label} (${xs.length})</summary>${list}</details>` : `<h3>${label} (${xs.length})</h3>${list}`;
     });
     if (!items.length) h += `<p class="muted">No links recorded for this day yet.</p>`;
-    return h + `<p><button class="linkbtn" data-day="all">Show all days</button></p></div>`;
+    h += abbrLine((M.day_abbr || {})[String(d)]);
+    return h + `</div>`;
   }
   const dayLine = (n) => n.days.map((d) => { const D = M.days[String(d)] || {}; return `Day ${d}${D.lecturer ? " · " + esc(D.lecturer) : ""}`; }).join("<br>");
   const modChip = (n) => n.module ? `<span class="mod" style="background:${clusterColor(n.cluster)}">${esc(n.module)}</span>` : "";
@@ -765,6 +779,7 @@ const DATA = /*__DATA__*/null;
     }
     if (projs.length) html += `<h3>Participants' projects that build on it (${projs.length})</h3><ul class="rel">${projs.map((p) => `<li>${go(p)}</li>`).join("")}</ul>`;
     if (sec.sources) html += `<h3>Sources</h3><div class="prose">${md(sec.sources)}</div>`;
+    html += abbrLine(n.abbr);
     html += `<div class="actions">${ghBase ? `<a class="btn" href="${ghBase}/edit/${M.branch}/${n.path}" target="_blank" rel="noopener">Edit this card on GitHub</a>` : ""}<button class="btn" type="button" data-copy>Copy link</button></div>`;
     if (n.by && n.by.length) html += `<p class="by">Card by ${esc(n.by.join(", "))}</p>`;
     panel.innerHTML = html;
@@ -790,6 +805,7 @@ const DATA = /*__DATA__*/null;
     html += `<div class="badges"><span class="badge project">participant's project</span></div>`;
     html += `<h2>${esc(p.title)}</h2><div class="meta"><span class="mod" style="background:${clusterColor(p.cluster)}">${esc(p.area)}</span></div>`;
     if (M.project_note) html += `<p class="missing" style="margin-top:12px">${esc(M.project_note)}</p>`;
+    html += abbrLine(p.abbr);
     html += `<h3>Builds on</h3><ul class="rel">${p.links.map((l) => `<li>${go(l)}</li>`).join("")}</ul>`;
     html += `<p class="by">Links to concepts drafted by Claude from the title alone.</p>`;
     panel.innerHTML = html;
@@ -809,7 +825,9 @@ const DATA = /*__DATA__*/null;
     const isl = S.isolated.map(go).join("");
     const groups = S.cut_off_groups.map((g) => `<li>${g.map(go).join(", ")}</li>`).join("");
     const stubs = DATA.nodes.filter((n) => n.status === "stub").sort((a, b) => b.degree - a.degree).slice(0, 12);
-    let html = activeDay !== "all" ? dayBox(Number(activeDay)) : "";
+    const chosen = [...activeDays].map(Number).sort((a, b) => a - b);
+    let html = chosen.map(dayBox).join("");
+    if (chosen.length) html += `<p><button class="linkbtn" data-day="all">Show all days</button></p>`;
     html += `<h2>${S.cards} concepts from ${daysPresent.length} days</h2>`;
     html += `<p>Click a concept to read its card. Click a line to see why two concepts are linked. The more cards a concept is linked to, the larger its node. Drag a node and its neighbours follow. Each card names who wrote it.</p>`;
     html += `<p class="missing">Colour: course cluster (A alignment, D agency, C interpretability…). Ring: a participant's own idea. Size: number of linked cards. Hollow: stub. Dashed line: proposed link, not yet confirmed. Dashed ring: island.</p>`;

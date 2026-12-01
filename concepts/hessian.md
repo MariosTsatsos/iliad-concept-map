@@ -24,7 +24,7 @@ links:
 The Hessian H is the matrix of second derivatives of the loss with respect to the weights. It says how the surface bends at a point in every direction: its eigenvalues are the bends along its main directions, positive for up, zero for flat, negative for down.
 
 ## Twist
-For neural networks H at a minimum has many zero eigenvalues (degeneracy), so formulas that need H⁻¹ (influence functions, the Laplace approximation, the BIC) cannot be used as they stand.
+For neural networks H at a minimum has many zero eigenvalues (degeneracy), so formulas that need H⁻¹ (influence functions, the Laplace approximation, the Bayesian information criterion or BIC) cannot be used as they stand.
 
 ## Why it matters for safety
 Data attribution, model comparison and the analysis of training all run through H; where it fails tells you which tools to trust.
@@ -33,7 +33,7 @@ Data attribution, model comparison and the analysis of training all run through 
 
 
 ## Quiz
-Give two minima with the same Hessian rank but different learning coefficients. (Answer: w1² and w1² + w2⁴; both have rank 1, with λ = ½ and ¾. This is question 7 of the SLT quiz.)
+Give two minima with the same Hessian rank but different learning coefficients. (Answer: w1² and w1² + w2⁴; both have rank 1, with λ = ½ and ¾. This is question 7 of the SLT (singular learning theory) quiz.)
 
 ## Notes
 MT's picture: a bowl with a minimum; change w and see how the shape, the incline and the bend, changes. The incline is the gradient, the bend is H.

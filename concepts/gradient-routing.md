@@ -22,7 +22,7 @@ A training method that lets each kind of data update only chosen parts of the ne
 ## Quiz
 
 ## Notes
-Paper: "Beyond data filtering: knowledge localization for capability removal in LLMs".
+Paper on large language models (LLMs): "Beyond data filtering: knowledge localization for capability removal in LLMs".
 
 ## Sources
 - [Day 5 slides, Margot Stakenborg](https://iliad-intensive.org/alignment/alignment-in-practice/)

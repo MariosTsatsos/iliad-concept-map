@@ -17,7 +17,7 @@ links:
     by: claude
 ---
 ## In one sentence
-An HMM whose matrices may have negative entries, as long as every sequence still gets a valid probability. This can describe a process in fewer dimensions, and every process that has a GHMM realisation has a minimal-dimensional one.
+An HMM (hidden Markov model) whose matrices may have negative entries, as long as every sequence still gets a valid probability. This can describe a process in fewer dimensions, and every process that has a GHMM realisation has a minimal-dimensional one.
 
 ## Twist
 The hidden coordinates are no longer probabilities of anything; only the predictions are.

@@ -20,7 +20,7 @@ links:
 ---
 
 ## In one sentence
-An agent that predicts its environment with Solomonoff induction and picks the actions with the highest expected total reward.
+AIXI is Hutter's ideal agent, named after AI (artificial intelligence) and the Greek letter ξ (xi) of its universal mixture: an agent that predicts its environment with Solomonoff induction and picks the actions with the highest expected total reward.
 
 ## Twist
 It is optimal in a precise sense and cannot be computed.

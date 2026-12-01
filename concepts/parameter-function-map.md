@@ -19,7 +19,7 @@ The map that sends a setting of the weights to the function the network computes
 
 
 ## Quiz
-Give a change to the weights of a ReLU network that leaves its function unchanged.
+Give a change to the weights of a ReLU (rectified linear unit) network that leaves its function unchanged.
 
 ## Notes
 One answer to the quiz: multiply the weights and the bias going into a ReLU unit by 2 and the weights out of it by 1/2.

@@ -12,7 +12,7 @@ links:
 ---
 
 ## In one sentence
-A backdoor for random ReLU networks that stays undetectable even to someone who sees the weights, based on the hardness of Sparse PCA (a statistics problem believed to be slow to solve).
+A backdoor for random ReLU (rectified linear unit) networks that stays undetectable even to someone who sees the weights, based on the hardness of Sparse PCA (sparse principal component analysis, a statistics problem believed to be slow to solve).
 
 ## Twist
 

@@ -369,6 +369,79 @@ def layout(g: nx.MultiDiGraph) -> dict[str, tuple[float, float]]:
     return pos
 
 
+# ---------- abbreviations ----------
+# Every abbreviation a card, a day or a project shows must be spelled out in it at least once. glossary.yml says what
+# each one stands for; where the entity's own text does not spell it out, the page adds a line "Abbreviations".
+ABBR_SHAPE = re.compile(r"(?<![A-Za-z0-9_\-/.@#])([A-Za-z][A-Za-z0-9]*)(?![A-Za-z0-9_])")
+URLS = re.compile(r"\]\([^)]*\)|https?://\S+")
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[\s\-]", "", s.lower())
+
+
+def _plural(e: str) -> str:
+    w = e.split(" ")
+    w[-1] = w[-1][:-1] + "ies" if w[-1].endswith("y") else w[-1] + "s"
+    return " ".join(w)
+
+
+def _abbr_pat(a: str):
+    return re.compile(r"(?<![A-Za-z0-9\-])" + re.escape(a) + r"(s?)(?![A-Za-z0-9])")
+
+
+def spelled_out(a: str, e: str, text: str) -> bool:
+    """True if the expansion starts within 30 characters after the abbreviation, or ends within 30 before it."""
+    for m in _abbr_pat(a).finditer(text):
+        ee = _plural(e) if m.group(1) else e
+        n = len(ee) + 30
+        if _norm(ee) in _norm(text[m.end():m.end() + n]) or _norm(ee) in _norm(text[max(0, m.start() - n):m.start()]):
+            return True
+    return False
+
+
+def abbreviations(texts: list, gloss: dict, where: str, probs) -> list:
+    """The abbreviations the texts use but none of them spells out, as [abbreviation, expansion]. Each text (a title,
+    a section, a note, a link) is checked on its own, so that two texts never count as one. Warns about unknown ones."""
+    plain = URLS.sub("]", " \n ".join(texts))
+    out = [[a, e] for a, e in gloss["abbreviations"].items()
+           if _abbr_pat(a).search(plain) and not any(spelled_out(a, e, t) for t in texts)]
+    known = set(gloss["abbreviations"]) | set(gloss.get("not_abbreviations") or {})
+    known |= {k.split("-")[0] for k in known}
+    for m in ABBR_SHAPE.finditer(plain):
+        t = m.group(1)
+        base = t[:-1] if t.endswith("s") and len(t) > 2 and t[-2].isupper() else t
+        up = sum(c.isupper() for c in base)
+        if up >= 2 and up * 2 >= len(base) and base not in known:
+            probs.warn(where, f"'{base}' looks like an abbreviation that glossary.yml does not list")
+            known.add(base)
+    return out
+
+
+def add_abbreviations(cards: dict, course: dict, probs) -> None:
+    path = ROOT / "glossary.yml"
+    if not path.exists():
+        return
+    gloss = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    gloss.setdefault("abbreviations", {})
+    notes = {cid: [] for cid in cards}
+    for cid, c in cards.items():
+        for l in c["links"]:
+            if l.get("note"):
+                notes[cid].append(l["note"])
+                if l["to"] in notes:
+                    notes[l["to"]].append(l["note"])
+    for cid, c in cards.items():
+        c["abbr"] = abbreviations([c["title"], *c["sections"].values(), *notes[cid]], gloss, c["path"], probs)
+    for p in course.get("projects", []):
+        p["abbr"] = abbreviations([p["title"], p["area"]], gloss, "projects.yml", probs)
+    course["day_abbr"] = {}
+    for d, info in course["days"].items():
+        items = course.get("resources", {}).get(str(d), [])
+        texts = [str((info or {}).get("title", ""))] + [x["title"] for x in items] + [str(x.get("from", "")) for x in items]
+        course["day_abbr"][str(d)] = abbreviations(texts, gloss, f"day {d}", probs)
+
+
 # ---------- nearness: shared words and shared sources ----------
 STOP = set("""a about above after again against all also am an and any are as at be because been before being below
 between both but by can could did do does doing down during each either else even ever every few for from further had
@@ -604,7 +677,7 @@ def to_payload(course: dict, g: nx.MultiDiGraph, pos: dict, st: dict, template: 
         nodes.append({
             "id": n, "title": d["title"], "kind": d["kind"], "days": d["days"], "module": d["module"],
             "cluster": d["cluster"], "by": d["by"], "origin": d["origin"], "load_bearing": d["load_bearing"], "aliases": d["aliases"],
-            "status": d["status"], "sections": d["sections"], "path": d["path"], "plots": d["plots"],
+            "status": d["status"], "sections": d["sections"], "path": d["path"], "plots": d["plots"], "abbr": d.get("abbr", []),
             "degree": u.degree(n), "x": round(x, 1), "y": round(y, 1),
             "alt": {m: [round(alt[m][n][0], 1), round(alt[m][n][1], 1)] for m in alt},
             "near": {m: prox[m].get(n, [])[:6] for m in ("words", "sources")},
@@ -630,6 +703,7 @@ def to_payload(course: dict, g: nx.MultiDiGraph, pos: dict, st: dict, template: 
             "resources": course.get("resources", {}),
             "card_template": template,
             "project_note": course.get("project_note", ""),
+            "day_abbr": course.get("day_abbr", {}),
         },
         "projects": course.get("projects", []),
         "hidden": hidden_connections(g, prox),
@@ -647,6 +721,7 @@ def main() -> int:
 
     probs = Problems()
     course, cards = load(probs)
+    add_abbreviations(cards, course, probs)
     g = build_graph(course, cards, probs)
 
     for w in probs.warnings:

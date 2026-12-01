@@ -16,7 +16,7 @@ links:
 ---
 
 ## In one sentence
-A comparison of two ways to turn a message into token choices: a prefix code maps message bits to tokens directly, while a PRF produces bits that look random to anyone without the key yet are fully determined by it.
+A comparison of two ways to turn a message into token choices: a prefix code maps message bits to tokens directly, while a PRF (pseudo-random function) produces bits that look random to anyone without the key yet are fully determined by it.
 
 ## Twist
 

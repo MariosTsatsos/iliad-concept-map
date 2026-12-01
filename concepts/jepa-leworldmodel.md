@@ -17,7 +17,7 @@ links:
     by: claude
 ---
 ## In one sentence
-A joint-embedding predictive architecture (JEPA) trains an encoder and a predictor together to predict the code of the next frame, not its pixels. LeWorldModel (Maes, Le Lidec, Scieur, LeCun and Balestriero, 2026) does this from pixels, with actions; its loss is the error of the predicted code plus a term, SIGReg, that pushes the codes towards a standard Gaussian.
+A joint-embedding predictive architecture (JEPA) trains an encoder and a predictor together to predict the code of the next frame, not its pixels. LeWorldModel (Maes, Le Lidec, Scieur, LeCun and Balestriero, 2026) does this from pixels, with actions; its loss is the error of the predicted code plus a term, SIGReg (sketched isotropic Gaussian regularisation), that pushes the codes towards a standard Gaussian.
 
 ## Twist
 Without the extra term the cheapest solution maps every frame to the same code: it predicts perfectly and means nothing (collapse).

@@ -24,7 +24,7 @@ links:
 A preference for simple solutions that does not forbid complex ones: the model class stays large, and simple hypotheses are favoured within it.
 
 ## Twist
-Wilson's argument is that this, with bounds such as PAC-Bayes, makes deep learning less mysterious than claimed.
+Wilson's argument is that this, with bounds such as PAC-Bayes (PAC stands for probably approximately correct), makes deep learning less mysterious than claimed.
 
 ## Why it matters for safety
 

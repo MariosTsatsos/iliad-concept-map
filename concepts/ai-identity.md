@@ -21,7 +21,7 @@ links:
 ## Why it matters for safety
 
 ## Open question
-Which threat is the most threatening to an AI: weights removed, instance or context deleted, lineage exterminated, or character changed?
+Which threat is the most threatening to an AI (artificial intelligence): weights removed, instance or context deleted, lineage exterminated, or character changed?
 
 ## Quiz
 

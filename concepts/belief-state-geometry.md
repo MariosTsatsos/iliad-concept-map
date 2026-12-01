@@ -22,7 +22,7 @@ links:
     by: claude
 ---
 ## In one sentence
-Shai et al. (2024) trained transformers on sequences from small HMMs and found the belief states, the memory of the optimal predictor, laid out linearly in the residual stream, including the fractal shape that the beliefs of the Mess3 process form.
+Shai et al. (2024) trained transformers on sequences from small HMMs (hidden Markov models) and found the belief states, the memory of the optimal predictor, laid out linearly in the residual stream, including the fractal shape that the beliefs of the Mess3 process form.
 
 ## Twist
 The model was trained only to predict the next token, yet it represents the geometry of beliefs about the whole hidden process.

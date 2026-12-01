@@ -32,7 +32,7 @@ The learning coefficient λ measures how much room there is around a minimum: ho
 Two minima with the same Hessian rank can have different λ: the losses w1² and w1² + w2⁴ both have Hessian rank 1, but λ is ½ and ¾.
 
 ## Why it matters for safety
-λ can be estimated around a trained checkpoint, and λ measured around SGD solutions tracks how compressible a model is and how well it generalises.
+λ can be estimated around a trained checkpoint, and λ measured around SGD (stochastic gradient descent) solutions tracks how compressible a model is and how well it generalises.
 
 ## Open question
 How well do sampling estimates of λ track the true value in large models?

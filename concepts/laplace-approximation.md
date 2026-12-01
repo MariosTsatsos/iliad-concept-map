@@ -27,7 +27,7 @@ links:
     by: claude
 ---
 ## In one sentence
-Approximate the posterior near a minimum by a Gaussian whose spread is set by the Hessian: a sharp bend gives a narrow cloud, a gentle bend a wide one. For a regular model it gives the BIC penalty (d/2) log n (Day 15); used on the Bayesian influence function it gives the classical influence function as the leading term (Day 17).
+Approximate the posterior near a minimum by a Gaussian whose spread is set by the Hessian: a sharp bend gives a narrow cloud, a gentle bend a wide one. For a regular model it gives the BIC (Bayesian information criterion) penalty (d/2) log n (Day 15); used on the Bayesian influence function it gives the classical influence function as the leading term (Day 17).
 
 ## Twist
 It breaks exactly where neural networks live: where H has a zero the Gaussian has infinite width.

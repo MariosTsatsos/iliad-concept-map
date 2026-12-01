@@ -18,7 +18,7 @@ links:
     by: claude
 ---
 ## In one sentence
-Stochastic gradient Langevin dynamics (SGLD) adds calibrated Gaussian noise to SGD updates. Repeated, the weights wander through the low-loss region and visit it in proportion to the posterior, so averages over the samples estimate posterior averages and covariances, which is what the Bayesian influence function needs.
+Stochastic gradient Langevin dynamics (SGLD) adds calibrated Gaussian noise to SGD (stochastic gradient descent) updates. Repeated, the weights wander through the low-loss region and visit it in proportion to the posterior, so averages over the samples estimate posterior averages and covariances, which is what the Bayesian influence function needs.
 
 ## Twist
 The same noisy step as SGD; what differs is that the noise is set so that the walk samples the posterior.

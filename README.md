@@ -20,7 +20,7 @@ Each idea is one **card**, a small text file in `concepts/`. Cards are joined by
 | Dotted line (open card only) | Close but not linked: a hint for a new link |
 | Small square (Projects on) | A project a participant proposed on the last day |
 
-Click a node to read its card: a refresher in one sentence, a twist, why it matters for safety, a quiz, and links to the slides and papers. Some cards have an interactive plot (**Try it**). Pick a day to see its slides, exercises and reading.
+Click a node to read its card: a refresher in one sentence, a twist, why it matters for safety, a quiz, and links to the slides and papers. Some cards have an interactive plot (**Try it**). The day buttons add up: switch on one or more days to see their cards, slides, exercises and reading. Every abbreviation is spelled out on the card that uses it; the list is in `glossary.yml`.
 
 ## Finding new connections
 

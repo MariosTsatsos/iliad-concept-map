@@ -22,7 +22,7 @@ links:
     by: claude
 ---
 ## In one sentence
-Under Langevin dynamics (SGLD, or SGD modelled as a noisy flow) the density of the weights obeys the Fokker-Planck equation, a continuity equation: probability flows downhill and spreads by noise, like dye in a fluid. Its steady state is the Gibbs distribution, that is, the posterior.
+Under Langevin dynamics, that is SGLD (stochastic gradient Langevin dynamics) or SGD (stochastic gradient descent) modelled as a noisy flow, the density of the weights obeys the Fokker-Planck equation, a continuity equation: probability flows downhill and spreads by noise, like dye in a fluid. Its steady state is the Gibbs distribution, that is, the posterior.
 
 ## Twist
 The Day 17 notes include a long exercise that reads influence functions as optimal transport of this fluid (section 3.3).

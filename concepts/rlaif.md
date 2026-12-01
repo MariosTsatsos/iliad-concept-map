@@ -12,7 +12,7 @@ links:
 ---
 
 ## In one sentence
-Reinforcement learning in which the feedback comes from an AI model's judgments in place of human ratings.
+Reinforcement learning in which the feedback comes from an AI (artificial intelligence) model's judgments in place of human ratings.
 
 ## Twist
 

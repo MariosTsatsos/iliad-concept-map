@@ -12,7 +12,7 @@ links:
 ---
 
 ## In one sentence
-Sutton's reading of 70 years of AI research: general methods that use more computation end up beating methods built on human knowledge of the domain.
+Sutton's reading of 70 years of AI (artificial intelligence) research: general methods that use more computation end up beating methods built on human knowledge of the domain.
 
 ## Twist
 

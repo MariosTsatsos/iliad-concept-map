@@ -28,7 +28,7 @@ links:
 ---
 
 ## In one sentence
-A proposal in which a prover commits to an approved model, logs commitments to its outputs, and proves in zero knowledge that randomly sampled outputs came from that model, while network taps record everything leaving the compute pods.
+A proposal for verifying the compute used to train AI (artificial intelligence) models, in which a prover commits to an approved model, logs commitments to its outputs, and proves in zero knowledge that randomly sampled outputs came from that model, while network taps record everything leaving the compute pods.
 
 ## Twist
 The two parts do different jobs: the proofs cover the computation that the prover declares, and the taps bound everything else that could leave the machines.

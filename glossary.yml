@@ -1,0 +1,84 @@
+# Abbreviations used on the map, with what they stand for.
+# Every card must spell out each abbreviation it uses at least once; the build adds a line
+# "Abbreviations" to a card, a day or a project for any that its own text does not spell out,
+# and warns about abbreviations missing from this list.
+abbreviations:
+  AGI: artificial general intelligence
+  AI: artificial intelligence
+  AIXI: Hutter's ideal agent
+  ARC: Alignment Research Center
+  ARENA: Alignment Research Engineer Accelerator
+  BIC: Bayesian information criterion
+  BIF: Bayesian influence function
+  CEV: coherent extrapolated volition
+  CMA-ES: covariance matrix adaptation evolution strategy
+  DLN: deep linear network
+  DSLT: Distilling Singular Learning Theory (a LessWrong sequence)
+  ELK: eliciting latent knowledge
+  EU: European Union
+  FLOP: floating-point operation
+  GHMM: generalised hidden Markov model
+  GNH: Gauss-Newton Hessian
+  GPT: generative pre-trained transformer
+  GPU: graphics processing unit
+  GRPO: group relative policy optimisation
+  HMM: hidden Markov model
+  ICLR: International Conference on Learning Representations
+  IF: influence function
+  IP: interactive proof
+  JEPA: joint-embedding predictive architecture
+  JMLR: Journal of Machine Learning Research
+  KL: Kullback-Leibler
+  LLC: local learning coefficient
+  LLM: large language model
+  LOO: leave-one-out
+  MB: megabytes
+  MDP: Markov decision process
+  METR: Model Evaluation and Threat Research
+  MIRI: Machine Intelligence Research Institute
+  ML: machine learning
+  MLP: multilayer perceptron
+  NEXP: nondeterministic exponential time
+  NeurIPS: Conference on Neural Information Processing Systems
+  NLA: natural language autoencoder
+  NP: nondeterministic polynomial time
+  NTK: neural tangent kernel
+  OV: output and value
+  PAC: probably approximately correct
+  PBRF: proximal Bregman response function
+  PCA: principal component analysis
+  PDF: Portable Document Format
+  pCFG: probabilistic context-free grammar
+  PNAS: Proceedings of the National Academy of Sciences
+  PRF: pseudo-random function
+  PSPACE: polynomial space
+  QK: query and key
+  ReLU: rectified linear unit
+  RL: reinforcement learning
+  RLAIF: reinforcement learning from AI feedback
+  RLCT: real log canonical threshold
+  RLHF: reinforcement learning from human feedback
+  RLVR: reinforcement learning with verifiable rewards
+  SAE: sparse autoencoder
+  SFT: supervised fine-tuning
+  SGD: stochastic gradient descent
+  SGLD: stochastic gradient Langevin dynamics
+  SGTM: selective gradient masking
+  SIGReg: sketched isotropic Gaussian regularisation
+  SLT: singular learning theory
+  TDA: training data attribution
+  VC: Vapnik-Chervonenkis
+  VNM: von Neumann-Morgenstern
+  vNM: von Neumann-Morgenstern
+  ZKP: zero-knowledge proof
+# Words that look like abbreviations but are not, or that stay as they are.
+not_abbreviations:
+  MT: "initials of the map's author, kept as they are in by-lines"
+  II: Roman numeral
+  III: Roman numeral
+  IV: Roman numeral
+  AND: logic gate
+  OR: logic gate
+  NOT: logic gate
+  OpenAI: company name
+  TIME100: name of a list by TIME magazine
