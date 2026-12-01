@@ -163,6 +163,7 @@ aside.panel {
   max-width: calc(100% - 24px); padding: 6px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); font-size: 12.5px;
 }
 .maptools .lbl { color: var(--muted); }
+.modenote { flex-basis: 100%; margin-top: -2px; font-size: 11.5px; line-height: 1.3; color: var(--muted); }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
 .seg button { border: 0; background: transparent; padding: 3px 11px; cursor: pointer; color: var(--muted); font-size: 12.5px; }
 .seg button + button { border-left: 1px solid var(--line); }
@@ -223,6 +224,7 @@ aside.panel {
         <button type="button" data-mode="sources" aria-pressed="false" title="Cards from the same day, or citing the same papers and files, sit close">Sources</button>
       </div>
       <label class="toggle" title="Show the projects participants proposed on the last day, next to the concepts they build on"><input type="checkbox" id="projects" autocomplete="off"> <span id="projlabel">Projects</span></label>
+      <div class="modenote" id="modenote" aria-live="polite"></div>
     </div>
     <div id="empty" class="empty-note" hidden>No cards match these filters.</div>
     <div id="tip" class="tip" hidden></div>
@@ -596,9 +598,17 @@ const DATA = /*__DATA__*/null;
     const zoom = Math.max(cy.minZoom(), Math.min(cy.maxZoom(), Math.min((W - 2 * pad) / Math.max(1, x2 - x1), (H - 2 * pad) / Math.max(1, y2 - y1))));
     cy.animate({ zoom, pan: { x: W / 2 - zoom * (x1 + x2) / 2, y: H / 2 - zoom * (y1 + y2) / 2 } }, { duration: reduced ? 0 : 700 });
   }
+  // the tiny note under "Arrange by" says what the chosen arrangement means
+  const MODE_NOTE = {
+    links: "Cards joined by a link sit close.",
+    words: "Cards whose texts share uncommon words sit close.",
+    sources: "Cards from the same day, or citing the same paper, sit close.",
+  };
+  $("#modenote").textContent = MODE_NOTE.links;
   function setMode(m) {
     if (!BASE[m] || m === MODE) return;
     MODE = m;
+    $("#modenote").textContent = MODE_NOTE[m];
     [...$("#modes").children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === m)));
     setHomes(m);
     cy.edges().filter((e) => !e.data("suggest")).toggleClass("quiet", m !== "links");
